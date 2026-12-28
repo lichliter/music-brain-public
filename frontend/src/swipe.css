@@ -1,0 +1,107 @@
+.swipe { display: grid; gap: 14px; max-width: 380px; margin: 0 auto; }
+.swipe-top { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding: 0 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.swipe-stage { display: grid; }
+.swipe-card {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--mb-line);
+  border-radius: 18px;
+  background: var(--mb-surface);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transform: translateX(var(--x)) rotate(var(--turn));
+  transition: transform .2s ease-out;
+}
+.swipe-card[data-moving="true"] { cursor: grabbing; transition: none; }
+.swipe-card[data-under="true"] { transform: translateY(9px) scale(.955); opacity: .5; pointer-events: none; }
+.swipe-card[data-leaving] { pointer-events: none; animation: swipe-yes .22s ease-in both; }
+.swipe-card[data-leaving="no"] { animation-name: swipe-no; }
+@keyframes swipe-yes { to { transform: translateX(115%) rotate(16deg); opacity: 0; } }
+@keyframes swipe-no { to { transform: translateX(-115%) rotate(-16deg); opacity: 0; } }
+.swipe-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(94px, 100svh - 570px, 350px);
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--mb-hover);
+  color: var(--mb-muted);
+}
+.swipe-cover img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* The whole cover plays and pauses, so that nobody has to aim. */
+.swipe-cover button { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; cursor: inherit; }
+.swipe-cover button:focus-visible { outline-offset: -4px; }
+.swipe-cover button span {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / .62);
+  color: #fff;
+  transition: opacity .15s;
+}
+.swipe-cover button[data-playing="true"] span { opacity: 0; }
+.swipe-cover button:focus-visible span { opacity: 1; }
+@media (hover: hover) { .swipe-cover button:hover span { opacity: 1; } }
+/* Without a sample the cover says where else to hear the song. */
+.swipe-cover p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: rgb(0 0 0 / .6);
+  color: #fff;
+}
+.swipe-cover a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 17px;
+  border-radius: 21px;
+  background: #fff;
+  color: #18181b;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.swipe-heard { height: 3px; margin: 12px 0 10px; border-radius: 2px; background: var(--mb-line); overflow: hidden; }
+.swipe-heard i { display: block; height: 100%; background: var(--mb-accent); }
+.swipe-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+/* To the whole song. It is easy to hit, but doesn't make the card taller. */
+.swipe-title a { flex: none; display: flex; align-items: center; gap: 5px; margin: -10px -14px -10px 0; padding: 12px 14px; color: var(--mb-muted); }
+.swipe-title strong { font-size: 18px; line-height: 1.35; letter-spacing: -.02em; }
+.swipe-card > .muted { font-size: 14px; line-height: 1.45; }
+.swipe-title strong, .swipe-by > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.swipe-by { display: flex; justify-content: space-between; gap: 14px; }
+.swipe-by > :last-child:not(:first-child) { flex: none; }
+.swipe-stamp {
+  position: absolute;
+  top: 26px;
+  padding: 5px 13px;
+  border: 3px solid;
+  border-radius: 11px;
+  background: var(--mb-ground);
+  font-size: 19px;
+  pointer-events: none;
+}
+.swipe-stamp[data-side="yes"] { left: 26px; color: var(--green-11); transform: rotate(-9deg); }
+.swipe-stamp[data-side="no"] { right: 26px; color: var(--red-11); transform: rotate(9deg); }
+.swipe-choice { display: grid; grid-template-columns: 52px 1fr 1fr; gap: 10px; }
+.swipe-choice .rt-Button { min-height: 48px; height: auto; }
+.swipe-lists { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; }
+.radix-themes .swipe-lists .rt-Button { min-height: 38px; padding: 0 9px; font-size: 13.5px; }
+/* A lit button keeps its width, so that nothing moves under the finger. */
+.radix-themes .swipe-lists .rt-Button[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--accent-9); }
+.swipe [role="status"] { font-size: 13px; line-height: 1.5; text-align: center; }
+.swipe [role="alert"] { color: var(--red-11); font-size: 14px; }

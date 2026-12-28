@@ -1,0 +1,32 @@
+/* Leave the bottom row of Swipe controls above the phone navigation. */
+@media (max-width: 900px) {
+  .demo-strip ~ .swipe .swipe-cover { height: clamp(94px, 100svh - 606px, 350px); }
+}
+.demo-note { position: fixed; z-index: 999; top: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 92%; background: var(--mb-surface); border: 1px solid var(--mb-line); padding: 10px 16px; border-radius: 12px; font-size: 14px; pointer-events: none; }
+.account-body fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.account-body fieldset legend { color: var(--accent-11); margin: 8px 0; }
+.demo-strip { position: fixed; z-index: 2; inset: 0 0 auto; height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: center; background: var(--accent-9); color: #1f0e05; font-size: 14px; }
+.demo-strip em { display: none; font-style: normal; }
+.demo-strip p { margin: 0; white-space: nowrap; }
+.demo-strip a { color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.demo-strip button { position: absolute; right: 8px; height: 36px; padding: 0 10px; display: flex; align-items: center; gap: 6px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.demo-strip :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.app-shell:has(.demo-strip) { padding-top: 36px; }
+.app-shell:has(.demo-strip) .sidebar { top: 36px; }
+@media (max-width: 720px) {
+  .demo-strip { position: absolute; justify-content: flex-start; font-size: 13px; }
+  .demo-strip span { display: none; }
+  .demo-strip em { display: inline; }
+}
+.demo-coffee { position: fixed; z-index: 2; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 22px; background: #ffdd00; color: #1f0e05; font-size: 14px; font-weight: 650; text-decoration: none; box-shadow: 0 4px 16px #0005; }
+.demo-coffee:hover { background: #ffe74d; }
+.demo-coffee:focus-visible { outline: 2px solid var(--accent-11); outline-offset: 3px; }
+.app-shell:has(.demo-coffee) .workspace { padding-bottom: 88px; }
+/* On a phone it would cover the buttons of Swipe and Review, so only the library has it. */
+@media (max-width: 860px) {
+  .app-shell:has(.demo-coffee) .workspace { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .app-shell:has(.demo-coffee.home) .workspace { padding-bottom: calc(144px + env(safe-area-inset-bottom)); }
+  .demo-coffee { display: none; }
+  .demo-coffee span { display: none; }
+  .demo-coffee.home { padding: 0 13px; display: flex; right: 14px; bottom: calc(82px + env(safe-area-inset-bottom)); }
+}
