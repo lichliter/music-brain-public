@@ -1,4 +1,4 @@
-import { Coffee, RotateCcw } from "lucide-react";
+import { Coffee } from "lucide-react";
 import { useEffect, useState } from "react";
 import "./welcome.css";
 
@@ -6,7 +6,7 @@ import "./welcome.css";
 const REPO = "https://github.com/lichliter/music-brain-public#fork-it-with-your-agent";
 const COFFEE = "https://buymeacoffee.com/lichliter";
 
-export default function Welcome({ home, reload }: { home: boolean; reload: () => void }) {
+export default function Welcome({ reload }: { reload: () => void }) {
   const [notice, setNotice] = useState(false);
   useEffect(() => {
     window.addEventListener("demo-likes", reload);
@@ -33,15 +33,10 @@ export default function Welcome({ home, reload }: { home: boolean; reload: () =>
   }, [reload]);
   return <>
     <div className="demo-strip" role="region" aria-label="About this demo">
-      <p><strong>Demo</strong><span> with invented music</span> · <span>Interested in building your own?</span><em>Want your own?</em>{" "}
-        <a href={REPO} target="_blank" rel="noreferrer" data-real>Fork it with your agent</a></p>
-      <button type="button" aria-label="Reset the demo" onClick={() => { history.replaceState({}, "", location.pathname); location.reload(); }}>
-        <RotateCcw size={14} aria-hidden /><span>Reset</span>
-      </button>
+      <strong>Demo</strong>
+      <a href={REPO} target="_blank" rel="noreferrer" data-real>Fork it with your agent</a>
+      <a href={COFFEE} target="_blank" rel="noreferrer" data-real><Coffee size={15} aria-hidden />Buy me a coffee</a>
     </div>
-    <a className={home ? "demo-coffee home" : "demo-coffee"} href={COFFEE} target="_blank" rel="noreferrer" data-real>
-      <Coffee size={18} aria-hidden />Buy me a coffee
-    </a>
     {notice && <div className="demo-note" role="status">External links are off in this demo.</div>}
   </>;
 }

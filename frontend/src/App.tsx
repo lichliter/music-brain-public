@@ -291,7 +291,7 @@ export function App() {
       <div className="workspace">
         <TopBar focusedReview={!!reviewId} questions={questions} page={page} status={status} search={search} changeSearch={setSearch} onSearch={submitSearch} onHome={returnToTop} />
         <main id="content" tabIndex={-1}>
-          {Demo && <Suspense fallback={null}><Demo home={inLibrary} reload={reload} /></Suspense>}
+          {Demo && <Suspense fallback={null}><Demo reload={reload} /></Suspense>}
           {loadError && !status && (
             <section className="library-hero" role="alert">
               <h1>Your library</h1>

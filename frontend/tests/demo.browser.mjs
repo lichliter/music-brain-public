@@ -186,7 +186,8 @@ for (const [width, height] of [[390,844], [1280,800]]) test(`Static demo at ${wi
   }
   await open("swipe", ".swipe-card");
   await page.getByText(/11 left/).waitFor();
-  await button("Reset the demo").click();
+  await page.goto("about:blank");
+  await page.goto(root);
   await page.locator(".library-hero").waitFor();
   await count("review", 11);
   await open("swipe", ".swipe-card");
