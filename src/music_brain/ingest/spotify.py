@@ -169,6 +169,7 @@ async def _paginate(
     items: list[Any] = []
     seen: set[str] = set()
     pages = 0
+    total: int | None = None
     current: str | None = require_origin(url, HOST)
     while current:
         if current in seen:
@@ -180,12 +181,20 @@ async def _paginate(
             raise ProviderIngestionError("Provider page did not include a list of items.")
         items.extend(page_items)
         pages += 1
+        count = body.get("total")
+        if type(count) is int:
+            if total not in (None, count):
+                raise ProviderIngestionError("Spotify's list changed while it was being read.")
+            total = count
         nxt = resolve_next(current, body.get("next"), HOST)
         if nxt is not None and pages >= MAX_PAGES:
             raise ProviderIngestionError(
                 "Provider pagination exceeded the page limit before the catalog ended."
             )
         current = nxt
+    # A scan would record the songs that are missing here as removed.
+    if total is not None and len(items) < total:
+        raise ProviderIngestionError("Spotify returned fewer items than it announced.")
     return items
 
 

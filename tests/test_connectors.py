@@ -1,5 +1,6 @@
 """Unavailable services must never supply an empty list or a write receipt."""
 
+import time
 from contextlib import AsyncExitStack
 
 import httpx
@@ -7,8 +8,8 @@ import pytest
 
 from music_brain.auth import apple, spotify, ytm
 from music_brain.config import ReadOnlyModeError
-from music_brain.ingest import fetch_apple_dump, fetch_ytm_dump
-from music_brain.ingest.http import ConnectorNotIncluded
+from music_brain.ingest import fetch_apple_dump, fetch_spotify_dump, fetch_ytm_dump
+from music_brain.ingest.http import ConnectorNotIncluded, ProviderIngestionError
 from music_brain.playlist_sync import engine, likes, reads, vibes
 from music_brain.playlist_sync.identity import Identity
 from music_brain.playlist_sync.model import LIKES, CopyState, Want
@@ -100,3 +101,31 @@ def test_swipe_unlike_can_be_undone_before_sync(client):
         assert not target.desired
         assert target.states["spotify"].owed == {"song": 0}
         assert not vibes.answer(conn, "song", None)
+
+
+@pytest.mark.parametrize("first,last,complete", [(2, 2, True), (3, 3, False), (3, 2, False)])
+async def test_spotify_scan_stops_when_a_list_is_not_complete(
+    client, monkeypatch, first, last, complete
+):
+    def handler(request):
+        path = request.url.path
+        if path == "/v1/me":
+            return httpx.Response(200, json={"id": "user"})
+        if path == "/v1/me/playlists":
+            return httpx.Response(200, json={"items": [], "total": 0, "next": None})
+        if "offset" in request.url.params:
+            return httpx.Response(200, json={"items": [None], "total": last, "next": None})
+        nxt = f"https://api.spotify.com{path}?offset=1"
+        return httpx.Response(200, json={"items": [None], "total": first, "next": nxt})
+
+    install_mock(monkeypatch, spotify, handler)
+    state = client.app.state
+    state.secrets.write("spotify", {
+        "client_id": "client", "client_secret": "secret", "access_token": "token",
+        "refresh_token": "refresh", "expires_at": time.time() + 3600, "generation": "one",
+    })
+    if complete:
+        assert await fetch_spotify_dump(state.secrets, state.db)
+        return
+    with pytest.raises(ProviderIngestionError):
+        await fetch_spotify_dump(state.secrets, state.db)
