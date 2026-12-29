@@ -39,8 +39,8 @@ export default function Welcome({ home, reload }: { home: boolean; reload: () =>
         <RotateCcw size={14} aria-hidden /><span>Reset</span>
       </button>
     </div>
-    <a className={home ? "demo-coffee home" : "demo-coffee"} href={COFFEE} target="_blank" rel="noreferrer" aria-label="Buy me a coffee" data-real>
-      <Coffee size={18} aria-hidden /><span>Buy me a coffee</span>
+    <a className={home ? "demo-coffee home" : "demo-coffee"} href={COFFEE} target="_blank" rel="noreferrer" data-real>
+      <Coffee size={18} aria-hidden />Buy me a coffee
     </a>
     {notice && <div className="demo-note" role="status">External links are off in this demo.</div>}
   </>;

@@ -27,6 +27,5 @@
   .app-shell:has(.demo-coffee) .workspace { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
   .app-shell:has(.demo-coffee.home) .workspace { padding-bottom: calc(144px + env(safe-area-inset-bottom)); }
   .demo-coffee { display: none; }
-  .demo-coffee span { display: none; }
-  .demo-coffee.home { padding: 0 13px; display: flex; right: 14px; bottom: calc(82px + env(safe-area-inset-bottom)); }
+  .demo-coffee.home { display: flex; height: 40px; padding: 0 14px; font-size: 13px; right: 14px; bottom: calc(82px + env(safe-area-inset-bottom)); }
 }
