@@ -1,6 +1,6 @@
 # Music Brain
 
-One music library for **Spotify**, **Apple Music** and **YouTube Music**. It keeps likes and playlists the same on all three, tells live versions and remixes apart, and asks when it isn't sure.
+One music library for all your streaming services. It keeps likes and playlists the same on all of them, tells live versions and remixes apart, and asks when it isn't sure.
 
 **[Try the demo](https://lichliter.github.io/music-brain/)** with invented music. There's nothing to sign in to.
 
