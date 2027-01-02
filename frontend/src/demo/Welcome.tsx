@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import "./welcome.css";
 
 // The repo page has the prompt for an agent near the top.
-const REPO = "https://github.com/lichliter/music-brain-public#fork-it-with-your-agent";
+const REPO = "https://github.com/lichliter/music-brain#fork-it-with-your-agent";
 const COFFEE = "https://buymeacoffee.com/lichliter";
 
 export default function Welcome({ reload }: { reload: () => void }) {
